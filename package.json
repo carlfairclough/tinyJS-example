@@ -1,0 +1,32 @@
+{
+  "name": "tinyjs-example",
+  "version": "0.1.0",
+  "description": "A complete example site for @carl.fyi/tinyjs.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "simple-git-hooks",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build": "tinyjs build",
+    "serve": "tinyjs serve",
+    "typecheck": "tsc -p tsconfig.json",
+    "check": "npm run format:check && npm run typecheck"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npm run check"
+  },
+  "dependencies": {
+    "@carl.fyi/tinyjs": "^0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "prettier": "^3.9.6",
+    "simple-git-hooks": "^2.14.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

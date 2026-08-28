@@ -1,0 +1,65 @@
+template: default
+title: Hosting on Vercel
+content: Build TinyJS as static HTML and deploy the generated dist directory to Vercel's edge network.
+markdown: |
+  TinyJS sites deploy to Vercel as static output. Vercel installs the project dependencies, runs the TinyJS build, and serves the contents of `dist/`.
+
+  ## Add the Vercel configuration
+
+  Add `vercel.json` at the project root:
+
+  ```json
+  {
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "buildCommand": "npm run build",
+    "outputDirectory": "dist"
+  }
+  ```
+
+  The build command uses the existing `build` script in `package.json`:
+
+  ```json
+  {
+    "scripts": {
+      "build": "tinyjs build"
+    },
+    "engines": {
+      "node": ">=22"
+    }
+  }
+  ```
+
+  Vercel supports project-level `buildCommand` and `outputDirectory` settings in `vercel.json`. Only the contents of the configured output directory are served. See [Vercel's build configuration documentation](https://vercel.com/docs/builds/configure-a-build).
+
+  ## Deploy from Git
+
+  1. Push the project to GitHub, GitLab, or Bitbucket.
+  2. Create a new Vercel project and import the repository.
+  3. Leave the project root unchanged unless the TinyJS site lives inside a monorepo.
+  4. Deploy.
+
+  The committed `vercel.json` supplies the build and output settings. Vercel creates a new deployment when changes are pushed to a connected branch.
+
+  ## Deploy from the command line
+
+  From the project root, create a preview deployment:
+
+  ```sh
+  npx vercel
+  ```
+
+  When the preview is ready, deploy to production:
+
+  ```sh
+  npx vercel --prod
+  ```
+
+  See [Vercel's CLI deployment guide](https://vercel.com/docs/cli/deploy) for authentication and project-linking options.
+
+  ## Routes and the 404 page
+
+  TinyJS writes each route as static HTML under `dist/`. It also emits `dist/404.html`, which Vercel automatically uses when no static route matches.
+
+  Route-specific status and header metadata stored in `dist/tinyjs.json` is not automatically applied by static hosting. Translate any custom redirects or headers into `vercel.json` using [Vercel's project configuration](https://vercel.com/docs/project-configuration/vercel-json).
+
+  The dynamic `tinyjs serve` command is for local preview or a long-running Node.js server. Use `tinyjs build` for this Vercel setup.

@@ -1,0 +1,3 @@
+template: home
+title: TinyJS — Publish from files
+description: A tiny, database-free publishing compiler. YAML or JSON content, TSX templates, and plain server-rendered HTML.
