@@ -18,7 +18,7 @@
     "pre-commit": "npm run check"
   },
   "dependencies": {
-    "@carl.fyi/tinyjs": "^0.1.0"
+    "@carl.fyi/tinyjs": "^0.1.1"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

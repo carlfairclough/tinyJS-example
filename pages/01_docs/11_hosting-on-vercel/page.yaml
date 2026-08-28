@@ -63,3 +63,18 @@ markdown: |
   Route-specific status and header metadata stored in `dist/tinyjs.json` is not automatically applied by static hosting. Translate any custom redirects or headers into `vercel.json` using [Vercel's project configuration](https://vercel.com/docs/project-configuration/vercel-json).
 
   The dynamic `tinyjs serve` command is for local preview or a long-running Node.js server. Use `tinyjs build` for this Vercel setup.
+
+  ## Optional PostHog analytics
+
+  This example includes optional PostHog page and interaction tracking. Add both variables in the Vercel project settings, using the project token and host shown in your PostHog project settings:
+
+  ```text
+  POSTHOG_PROJECT_TOKEN=phc_...
+  POSTHOG_HOST=https://us.i.posthog.com
+  ```
+
+  Use the host for your own PostHog region or self-hosted instance. The project token is the public token intended for browser tracking; do not use a personal API key.
+
+  Tracking is build-time opt-in. If both variables are available, TinyJS adds PostHog's browser snippet to every page. If either variable—or the entire `.env` file—is absent, the snippet is omitted and the site still builds and runs normally.
+
+  Vercel supplies configured environment variables to the build automatically. For a local one-off build, export the values in your shell before running `npm run build`. See [PostHog's JavaScript setup guide](https://posthog.com/docs/libraries/js) for the current browser SDK configuration.

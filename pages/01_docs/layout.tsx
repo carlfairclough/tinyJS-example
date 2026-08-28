@@ -44,7 +44,7 @@ export default function DocsLayout({ children, page }: LayoutProps) {
         <div class="docs-sidebar-note">
           <p>Package</p>
           <strong>@carl.fyi/tinyjs</strong>
-          <span>Version 0.1.0</span>
+          <span>Version 0.1.1</span>
         </div>
       </aside>
       <div class="docs-content">{children}</div>
