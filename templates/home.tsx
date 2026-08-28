@@ -7,9 +7,9 @@ export default function HomeTemplate({}: PageProps) {
         <div class="hero-copy">
           <p class="eyebrow">A file-first publishing compiler</p>
           <h1>
-            Publish from files.
+            A tiny, file-based CMS
             <br />
-            <span>Keep the web simple.</span>
+            <span>for a simpler web.</span>
           </h1>
           <p class="hero-lede">
             A tiny, database-free publishing compiler. Write content in YAML or JSON, shape it with TSX, and ship plain
