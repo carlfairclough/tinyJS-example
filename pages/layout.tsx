@@ -56,6 +56,13 @@ export default function SiteLayout({ asset, bodyClass, children, navigation, pag
         <meta name="twitter:image" content={socialImage} />
         <meta name="twitter:image:alt" content="TinyJS — Publish from files. Keep the web simple." />
         <title>{title}</title>
+        <link
+          href={asset('fonts/geist-sans.woff2')}
+          rel="preload"
+          as="font"
+          type="font/woff2"
+          crossorigin="anonymous"
+        />
         <link href={asset('style.css')} rel="stylesheet" />
         {posthogSnippet ? <script>{posthogSnippet}</script> : null}
       </head>

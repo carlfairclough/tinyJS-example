@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Geist Sans';
+  src: url('fonts/geist-sans.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --ink: #171717;
@@ -12,7 +20,7 @@
   --page-gutter: 5vw;
   --page-max-width: 1600px;
   --docs-column-width: 920px;
-  --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --sans: 'Geist Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   font-family: var(--sans);
   color: var(--ink);
