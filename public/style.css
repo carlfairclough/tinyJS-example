@@ -462,7 +462,7 @@ main {
   max-width: var(--page-max-width);
   margin: 0 auto 5vw;
   padding: clamp(3rem, 7vw, 7rem);
-  background: var(--accent);
+  background: var(--panel);
   color: var(--ink);
 }
 .closing-cta .eyebrow {
